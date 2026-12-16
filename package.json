@@ -1,0 +1,32 @@
+{
+  "name": "deterministic-dom-replay",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Self-hosted, offline-first Deterministic DOM Replay & Visual Regression Workbench",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "npm run build -w @dom-replay/shared && npm run build -w @dom-replay/recorder && npm run build -w @dom-replay/server && npm run build -w @dom-replay/web && npm run build -w @dom-replay/demo-app",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "db:migrate": "npm run db:migrate -w @dom-replay/server",
+    "dev": "node scripts/dev.mjs",
+    "dev:server": "npm run dev -w @dom-replay/server",
+    "dev:web": "npm run dev -w @dom-replay/web",
+    "dev:demo": "npm run dev -w @dom-replay/demo-app"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.51.1",
+    "@types/node": "^22.13.10",
+    "jsdom": "^26.0.0",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2",
+    "vitest": "^3.0.9"
+  }
+}
